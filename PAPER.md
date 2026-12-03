@@ -12,7 +12,7 @@ For a quantum network with independent pure-state links, including ensembles of 
 
 Take two qubit erasure links in series, both with transmission probability $p$. Positive-key PPT states can give each hop arbitrarily large point-to-point key rates. The two terminals still obtain at most $p$ bits per round that are secret from the relay. If the second hop transmits with probability $q>p$, its surplus Bell pairs let the relay teleport its halves of some first-hop PPT states to the far terminal. The terminals can distill extra key from those states.
 
-Maximum flow determines the rate of Bell-pair routing. For key repetition, Bäuml et al. and Christandl and Ferrara obtained bounds under restrictions on the relay protocol or the input states. He and Blakaj, Theurer and Horodecki established conditions that force the repeater rate to vanish. Here the original network can already carry key. We determine where PPT assistance gives a strict gain and bound how much it gives. [Pirandola](https://arxiv.org/pdf/1601.00966#page=5) · [Bäuml et al.](https://doi.org/10.1038/ncomms7908) · [Christandl and Ferrara](https://arxiv.org/abs/1609.04696) · [He, Theorem 3](https://doi.org/10.5281/zenodo.23200366) · [Blakaj, Theurer and Horodecki](https://arxiv.org/abs/2611.37916)
+Maximum flow \[[1](#ref-1)\] determines the rate of Bell-pair routing \[[2](#ref-2)\]. Bound entanglement can supply distillable key on a link \[[3](#ref-3)\]. For key repetition, Bäuml et al. \[[4](#ref-4)\] and Christandl and Ferrara \[[5](#ref-5)\] obtained bounds under restrictions on the relay protocol or the input states. He \[[6](#ref-6), Thm. 3\] and Blakaj, Theurer and Horodecki \[[7](#ref-7)\] established conditions that force the repeater rate to vanish. Here the original network can already carry key. We determine where PPT assistance gives a strict gain and bound how much it gives.
 
 ### Network model
 
@@ -81,7 +81,7 @@ Here $E$ is the original edge set. Minimize over the two shores and choose $\eps
 
 ### The extremal minimum shores
 
-Let $L$ be the intersection of all minimum source shores and $B$ the intersection of all minimum sink shores. Submodularity makes both sets minimum shores, and they are disjoint. A pair crossing every minimum cut must cross the nested source shores $L$ and $V\setminus B$. Its endpoint in $L$ is in both shores, so its other endpoint lies in $B$. Conversely, every minimum source shore contains $L$ and excludes $B$. [Picard and Queyranne](https://publications.polymtl.ca/5993/1/EP-R-79-15_Picard.pdf)
+Let $L$ be the intersection of all minimum source shores and $B$ the intersection of all minimum sink shores. Submodularity makes both sets minimum shores, and they are disjoint. A pair crossing every minimum cut must cross the nested source shores $L$ and $V\setminus B$. Its endpoint in $L$ is in both shores, so its other endpoint lies in $B$. Conversely, every minimum source shore contains $L$ and excludes $B$ \[[8](#ref-8)\].
 
 If there is no auxiliary pair from $L$ to $B$, use these two shores in (N4) to get the strong converse at $C$. If such a pair exists, every choice of two minimum shores in (N1) pays a positive direct cost. Any other choice has $c(S)+c(T)>2C$. There are finitely many choices, so $R>0$.
 
@@ -95,11 +95,11 @@ Let $g$ be a flow of value $R$ in this graph, with flow $x_e$ on each added arc 
 
 After concentration and swapping, the latter paths supply $C$ end-to-end ebits per round. For each added arc $e=\{u,v\}$, the path legs on original edges supply $x_e$ ebits per round from $s$ to $u$ and from $v$ to $t$. A leg of zero length needs no ebits. Use the two legs to teleport the halves of $x_e/(2b_e)\le1$ copies of $\sigma_e$ per round to the terminals. Each nontrivial leg uses $x_e/2$ ebits per round. Distilling at the terminals gives an additional rate of at least $\sum_e k_e x_e/(2b_e)\ge\kappa R/2$. Ideal swapped pairs are pure and decoupled from the relays. Ideal teleportation transfers each auxiliary state together with its correlations with any purifying system, while its public outcomes carry no information about the input.
 
-To implement the real-valued allocation, scale path rates by $1-\epsilon$ and round down the path counts in a block. On each edge, concentrate separately for each public label. The label frequencies converge to their means, so the probability of a shortfall vanishes. Teleporting a batch of $m$ halves requires at most $\lceil m b_e\rceil$ ebits. The rounding overhead per block is bounded for the fixed graph. Use distillation rates approaching $k_e$ and then take $\epsilon\downarrow0$. If a qualifying state is supplied at a fixed density $\lambda>0$, an added arc of capacity $2\lambda b_e$ still carries positive flow. [Bennett et al., entanglement concentration](https://arxiv.org/abs/quant-ph/9511030)
+To implement the real-valued allocation, scale path rates by $1-\epsilon$ and round down the path counts in a block. On each edge, concentrate separately for each public label. The label frequencies converge to their means, so the probability of a shortfall vanishes. Teleporting a batch of $m$ halves requires at most $\lceil m b_e\rceil$ ebits \[[9](#ref-9)\]. The rounding overhead per block is bounded for the fixed graph. Use distillation rates approaching $k_e$ and then take $\epsilon\downarrow0$. If a qualifying state is supplied at a fixed density $\lambda>0$, an added arc of capacity $2\lambda b_e$ still carries positive flow \[[10](#ref-10)\].
 
 ## Qubit erasure links
 
-A qubit erasure channel with transmission probability $p$ produces a publicly flagged Bell pair with probability $p$ when the sender transmits half of a Bell pair and the receiver reports erasure. The flagged resource also simulates the channel. On success, teleport the input. On failure, output the erasure symbol and discard the input into the simulation environment. On the protocol registers this gives the same channel, including when the input is entangled with an adaptive memory. Composing the simulations preserves the endpoint state with its coherent shields, so the privacy-test converse applies to channel protocols under the same per-edge use budgets. [Pirandola and Laurenza, erasure channels](https://arxiv.org/abs/1512.04945)
+A qubit erasure channel \[[11](#ref-11)\] with transmission probability $p$ produces a publicly flagged Bell pair with probability $p$ when the sender transmits half of a Bell pair and the receiver reports erasure. The flagged resource also simulates the channel. On success, teleport the input. On failure, output the erasure symbol and discard the input into the simulation environment. On the protocol registers this gives the same channel, including when the input is entangled with an adaptive memory. Composing the simulations preserves the endpoint state with its coherent shields, so the privacy-test converse applies to channel protocols under the same per-edge use budgets \[[12](#ref-12)\].
 
 Take two such links in series with transmission probabilities $p\le q$. The $p$ hop receives one PPT state per round, with local dimensions at most $D$ and distillable key $k>0$. The $q$ hop can also have independent PPT assistance. The capacity obeys
 
@@ -110,7 +110,7 @@ $$
 
 Swapping uses $p$ ebits per round from each hop. The remaining $q-p$ ebits per round on the second hop teleport the relay halves of $(q-p)/\log_2 D$ auxiliary copies per round. The first halves are already at a terminal, and $q-p\le1\le\log_2 D$ ensures the supply suffices. For the upper bound in (N5), use the two single-terminal shores in (N4). If assistance is confined to the $q$ hop, the cut of weight $p$ carries only the original resource and the capacity is $p$.
 
-For the Fourier PPT state of Christandl and Müller-Hermes with $d=256$, the local dimension is $D=512$ and $k\ge1-h_2(1/17)$, with $h_2$ the binary entropy. At $p=0.6$ and $q=0.9$, (N5) gives a capacity above $0.6225$ and at most $0.75$ bits per round. Moving the same state to the stronger hop gives exactly $0.6$. [Christandl and Müller-Hermes, Eq. (30) and Theorem VI.1](https://arxiv.org/pdf/1604.03448#page=23)
+For the Fourier PPT state of Christandl and Müller-Hermes with $d=256$, the local dimension is $D=512$ and $k\ge1-h_2(1/17)$, with $h_2$ the binary entropy. At $p=0.6$ and $q=0.9$, (N5) gives a capacity above $0.6225$ and at most $0.75$ bits per round. Moving the same state to the stronger hop gives exactly $0.6$ \[[13](#ref-13), Eq. (30) and Thm. VI.1\].
 
 For general mixed base links, Bell-pair distillation and the converse may give different edge weights. The placement criterion for such networks remains open.
 
@@ -120,7 +120,7 @@ For general mixed base links, Bell-pair distillation and the converse may give d
 
 Alice, Charlie and Bob hold $A$, $CD$ and $B$. A round supplies $\rho_{CA}\otimes\tau_{DB}$. The parties use two-way public communication, and Charlie can process $C$ and $D$ jointly. Alice and Bob target a private state after tracing out Charlie. All spaces are finite dimensional, and logarithms have base two unless specified. Write $\Gamma$ for transposition on the center half of a link and $E_N(\rho)=\log_2\|\rho^\Gamma\|_1$ for logarithmic negativity.
 
-The endpoints keep key registers of dimension $M$ and shields $S_A,S_B$. For unitaries $U_i$ on the joint shield, define the isometry $V|\xi\rangle=M^{-1/2}\sum_i|ii\rangle U_i|\xi\rangle$. A private state is $\gamma=V\theta V^\dagger$, with $\theta$ a shield state. Its privacy test is the projection $\Pi=VV^\dagger$. We use squared fidelity $F$ and trace distance $T(\omega,\gamma)=\tfrac12\|\omega-\gamma\|_1$. [Private states](https://arxiv.org/abs/quant-ph/0506189) · [Privacy tests](https://arxiv.org/abs/1602.08898) · [Repeater model](https://doi.org/10.1038/ncomms7908)
+The endpoints keep key registers of dimension $M$ and shields $S_A,S_B$. For unitaries $U_i$ on the joint shield, define the isometry $V|\xi\rangle=M^{-1/2}\sum_i|ii\rangle U_i|\xi\rangle$. A private state is $\gamma=V\theta V^\dagger$, with $\theta$ a shield state. Its privacy test is the projection $\Pi=VV^\dagger$. We use squared fidelity $F$ and trace distance $T(\omega,\gamma)=\tfrac12\|\omega-\gamma\|_1$ \[[14](#ref-14), [15](#ref-15), [4](#ref-4)\].
 
 **Theorem 1 (two-way repeater converse).** Let $\omega$ be the endpoint state produced by a trace-preserving tripartite separable operation on $\rho_{CA}\otimes\tau_{DB}$, followed by tracing out Charlie. Every $M$-symbol private state $\gamma$ and its test $\Pi$ satisfy
 
@@ -139,15 +139,15 @@ $$
 
 At a rate exceeding the right side by $\delta>0$, acceptance and squared fidelity are at most $2^{-n\delta}$. Two equal maximally entangled links attain (2), so the universal coefficient $1/2$ is optimal.
 
-Christandl and Ferrara bounded one-way repetition for key-correlated inputs when a key-attacked link is separable. Sikorski, Pawela and Horodecki extended that bound with an entanglement term for the attacked state. Theorem 1 uses logarithmic negativity and allows messages back to the relay. [Christandl and Ferrara](https://arxiv.org/pdf/1609.04696#page=19) · [Sikorski et al., Corollaries 1–2](https://arxiv.org/pdf/2206.00993v4#page=8)
+Christandl and Ferrara bounded one-way repetition for key-correlated inputs when a key-attacked link is separable. Sikorski, Pawela and Horodecki extended that bound with an entanglement term for the attacked state. Theorem 1 uses logarithmic negativity \[[16](#ref-16)\] and allows messages back to the relay \[[5](#ref-5); [17](#ref-17), Corollaries 1–2\].
 
-He and Blakaj, Theurer and Horodecki proved the PPT zero-rate result. Gao's supplement gives the sharp $1/M$ bound for two PPT links by a crossed-coherence argument using the operator geometric mean. We extend that argument to inputs whose partial transposes can have negative eigenvalues. Positive majorants yield two blocks with different diagonals, and their geometric means give two comparisons, each replacing one link. Das, Bäuml and Horodecki obtain privacy-test bounds under joint undistillability and a key-breaking theorem for PPT channel compositions. [He](https://doi.org/10.5281/zenodo.23200366) · [Blakaj, Theurer and Horodecki](https://arxiv.org/abs/2611.37916) · [Gao, supplement §§5 and 8](https://doi.org/10.5281/zenodo.24663540) · [Das, Bäuml and Horodecki, Theorem S4](https://arxiv.org/html/2612.02372v1)
+He and Blakaj, Theurer and Horodecki proved the PPT zero-rate result. Gao's supplement gives the sharp $1/M$ bound for two PPT links by a crossed-coherence argument using the operator geometric mean. We extend that argument to inputs whose partial transposes can have negative eigenvalues. Positive majorants yield two blocks with different diagonals, and their geometric means give two comparisons, each replacing one link. Das, Bäuml and Horodecki obtain privacy-test bounds under joint undistillability and a key-breaking theorem for PPT channel compositions \[[6](#ref-6); [7](#ref-7); [18](#ref-18), supplement §§5 and 8; [19](#ref-19), Thm. S4\].
 
 ### A. Three contractions of a repeater branch
 
 Use input-first Choi matrices $J(L)=\sum_{ab}|a\rangle\langle b|\otimes L(|a\rangle\langle b|)=\rho_{CA}$ and $J(N)=\tau_{DB}$. Refine the separable operation into product Kraus operators $A_h\otimes C_h\otimes B_h$, where $C_h$ acts on $CD$. The product effects sum to the identity. A complete adaptive LOCC protocol has such a refinement.
 
-In branch $h$, put $W=(C_h^\dagger C_h)^{\mathsf T}$, $L_0=\mathrm{Ad}_{A_h}\circ L$, $N_0=\mathrm{Ad}_{B_h}\circ N$ and $\mathcal C=L_0\otimes N_0$, where $\mathrm{Ad}_A(X)=AXA^\dagger$. The unnormalized endpoint state is $\omega_h=\mathcal C(W)$. Indeed, the term for $|a\rangle\langle b|\otimes|c\rangle\langle d|$ in the Choi expansion carries the coefficient $\langle bd|C_h^\dagger C_h|ac\rangle$. The full transpose on $CD$ gives the positive matrix $W$. [Local-map representation](https://arxiv.org/abs/1807.01266) · [Branch formula, Eq. (35)](https://arxiv.org/pdf/2611.37916#page=8)
+In branch $h$, put $W=(C_h^\dagger C_h)^{\mathsf T}$, $L_0=\mathrm{Ad}_{A_h}\circ L$, $N_0=\mathrm{Ad}_{B_h}\circ N$ and $\mathcal C=L_0\otimes N_0$, where $\mathrm{Ad}_A(X)=AXA^\dagger$. The unnormalized endpoint state is $\omega_h=\mathcal C(W)$. Indeed, the term for $|a\rangle\langle b|\otimes|c\rangle\langle d|$ in the Choi expansion carries the coefficient $\langle bd|C_h^\dagger C_h|ac\rangle$. The full transpose on $CD$ gives the positive matrix $W$ \[[20](#ref-20); [7](#ref-7), Eq. (35)\].
 
 Choose Hermitian majorants $Y_L,Y_R$ satisfying both signs of
 
@@ -198,7 +198,7 @@ For the second block, apply $(\mathcal Q+\mathcal S)^*/2$ to the compressed outp
 
 For positive definite matrices use $P\#Q=P^{1/2}(P^{-1/2}QP^{-1/2})^{1/2}P^{1/2}$. Suppose two positive blocks have diagonals $(P,B)$ and $(Q,D)$ and common upper-right entry $Z$. Schur complements give $Z^\dagger P^{-1}Z\preceq B$ and $Z^\dagger Q^{-1}Z\preceq D$. Start with the positive block whose diagonals are $P^{-1},Q^{-1}$ and whose off-diagonal is $P^{-1}\#Q^{-1}$. Apply a congruence with $\operatorname{diag}(Z,Z)$ and enlarge the diagonals to $B,D$. The new off-diagonal is $X=Z^\dagger(P^{-1}\#Q^{-1})Z\succeq0$.
 
-The Schur complement gives $(B^{-1/2}XB^{-1/2})^2\preceq B^{-1/2}DB^{-1/2}$. Operator monotonicity of the square root then gives $X\preceq B\#D$. Use $P^{-1}\#Q^{-1}=(P\#Q)^{-1}$, which follows from the positive solution of $XP^{-1}X=Q$. A final Schur complement proves positivity of the block with diagonals $(P\#Q,B\#D)$ and entry $Z$. [Related PPT block inequality](https://arxiv.org/abs/2305.10461)
+The Schur complement gives $(B^{-1/2}XB^{-1/2})^2\preceq B^{-1/2}DB^{-1/2}$. Operator monotonicity of the square root then gives $X\preceq B\#D$. Use $P^{-1}\#Q^{-1}=(P\#Q)^{-1}$, which follows from the positive solution of $XP^{-1}X=Q$. A final Schur complement proves positivity of the block with diagonals $(P\#Q,B\#D)$ and entry $Z$ \[[21](#ref-21)\].
 
 Tensor factorization of the geometric mean gives
 
@@ -236,7 +236,7 @@ $$
 \gamma_d=\frac1{2d^2}\begin{pmatrix}I&S\\S&I\end{pmatrix},
 $$
 
-and vanishes on the mismatched sector. It has one bit of direct key. Its partial transpose retains diagonal blocks of total trace one on the matched sector and moves the off-diagonal to the mismatched sector, where it equals $S^\Gamma/(2d^2)=\Phi_d/(2d)$. Here $\Phi_d$ is the normalized maximally entangled projector. The resulting trace norm is $1+1/d$. [Christandl and Ferrara, Example 33 and Corollary 34](https://arxiv.org/pdf/1609.04696#page=18)
+and vanishes on the mismatched sector. It has one bit of direct key. Its partial transpose retains diagonal blocks of total trace one on the matched sector and moves the off-diagonal to the mismatched sector, where it equals $S^\Gamma/(2d^2)=\Phi_d/(2d)$. Here $\Phi_d$ is the normalized maximally entangled projector. The resulting trace norm is $1+1/d$ \[[5](#ref-5), Ex. 33 and Corollary 34\].
 
 **Corollary (unrestricted two-way scaling).** For every $d\ge2$,
 
@@ -247,7 +247,7 @@ $$
 
 On each link, measure both shields in the same local basis and compare the outcomes publicly. Each matching outcome $aa$ has probability $1/d^2$ and leaves a Bell pair because $\langle aa|S|aa\rangle=1$. Store the successes on the two hops separately. With probability tending to one, each stock contains at least $\lfloor n(1/d-\epsilon)\rfloor$ pairs for fixed $0<\epsilon<1/d$. Pair the stocks and swap across rounds, with a dummy output on shortfall. Taking $\epsilon\downarrow0$ gives the lower bound. Equation (2) gives the upper bound and hence the scaling $\Theta(1/d)$ for two-way repetition.
 
-For $d=16$, (8) gives an interval from $0.0625$ to approximately $0.087463$ bits per link pair. At $M\ge2^{0.1n}$ the acceptance is at most $2^{-n(0.1-\log_2(17/16))}$. The earlier one-way upper bound is $2\log_2(17/16)$ bits per link pair. [Christandl and Ferrara, Corollary 34](https://arxiv.org/pdf/1609.04696#page=19)
+For $d=16$, (8) gives an interval from $0.0625$ to approximately $0.087463$ bits per link pair. At $M\ge2^{0.1n}$ the acceptance is at most $2^{-n(0.1-\log_2(17/16))}$. The earlier one-way upper bound is $2\log_2(17/16)$ bits per link pair \[[5](#ref-5), Corollary 34\].
 
 #### An exact capacity with unrestricted PPT side resources
 
@@ -268,13 +268,13 @@ $$
 t_n\le M_n^{-1}2^{n((h_L+h_R)/2+\epsilon)}+O(2^{-c_\epsilon n}). \tag{9}
 $$
 
-Choose $\epsilon$ smaller than the rate gap to get the exponential converse. Separate concentration and swapping achieve rates up to $\min(h_L,h_R)$ in the limit. This meets the converse when the entropies agree. [Entanglement concentration](https://arxiv.org/abs/quant-ph/9511030)
+Choose $\epsilon$ smaller than the rate gap to get the exponential converse. Separate concentration and swapping achieve rates up to $\min(h_L,h_R)$ in the limit. This meets the converse when the entropies agree \[[10](#ref-10)\].
 
 For equal rank-$q$ maximally entangled links, the largest test acceptance is exactly $\min\{1,q^n/M\}$, even with the auxiliary states. After swapping, embed the rank-$q^n$ state into the $M$ key symbols when $M\ge q^n$. Its squared overlap with the rank-$M$ maximally entangled vector is $q^n/M$. For $M<q^n$, one party uses the rank-$M$ coordinate projections as Kraus operators, each divided by $\sqrt{\binom{q^n-1}{M-1}}$. Announcing the subset and relabeling prepares the desired rank-$M$ state on every outcome. Equation (1) gives the matching bound.
 
 ### D. Security against the center and Eve
 
-For the classical secrecy criterion, dilate the endpoint operations and keep their private environments in the shields. Delay the reading of the final key registers. Put the relay's registers and environments, the input purification and a copy of the public transcript in the adversary system $E$. Keep a transcript copy in an endpoint shield as well. In a purification formed by summing over transcript branches, the copy in $E$ makes the endpoint marginal a mixture that the original LOCC can produce with enlarged shields. The copy in the shield keeps the transcript classical in the key-and-adversary state. The same construction puts all relay systems in $E$ for a network protocol. [Horodecki et al., private states](https://arxiv.org/abs/quant-ph/0506189)
+For the classical secrecy criterion, dilate the endpoint operations and keep their private environments in the shields. Delay the reading of the final key registers. Put the relay's registers and environments, the input purification and a copy of the public transcript in the adversary system $E$. Keep a transcript copy in an endpoint shield as well. In a purification formed by summing over transcript branches, the copy in $E$ makes the endpoint marginal a mixture that the original LOCC can produce with enlarged shields. The copy in the shield keeps the transcript classical in the key-and-adversary state. The same construction puts all relay systems in $E$ for a network protocol \[[14](#ref-14)\].
 
 Write the pre-readout purification as $\sum_{ij}|ij\rangle|v_{ij}\rangle_{S_A S_B E}$, and put $H_i=\operatorname{Tr}_{S_AS_B}|v_{ii}\rangle\langle v_{ii}|$. Its measured key has root fidelity $M^{-1/2}\sum_i f(H_i,\zeta)$ to an ideal classical key with adversary state $\zeta$, where $f(H,J)=\|\sqrt H\sqrt J\|_1$. Enlarge the shield if needed and choose a purification $z$ of $\zeta$. By Uhlmann's theorem, shield unitaries $V_i$ can be chosen so that $\langle z|(V_i\otimes I_E)|v_{ii}\rangle=f(H_i,\zeta)$. Cauchy–Schwarz then bounds the squared fidelity by
 
@@ -306,7 +306,7 @@ $$
 +\tfrac12(E_N(\xi_n)+E_N(\zeta_n))-\log M_n .
 $$
 
-Choose $R$ between the threshold and $\liminf_n(\log M_n)/n$. At a common fixed block size $k$, choose comparison states with combined objective below $kR$. Mixing in a small maximally mixed component gives full rank and preserves the strict gap. Choose $\alpha>1$ close enough to one that the combined Rényi objective is at most $k(R-\delta)$ for some $\delta>0$. For $n=jk+r$, use $j$ copies of the comparison blocks and a maximally mixed remainder of length $0\le r<k$. The right side is at most $-n\delta+O(1)$. Taking the binary event to be success and passing gives the same bound on that joint probability. [Rényi data processing](https://arxiv.org/abs/1306.5358) · [Limit at one](https://arxiv.org/abs/1306.3142) · [Privacy-test converses](https://arxiv.org/abs/1602.08898)
+Choose $R$ between the threshold and $\liminf_n(\log M_n)/n$. At a common fixed block size $k$, choose comparison states with combined objective below $kR$. Mixing in a small maximally mixed component gives full rank and preserves the strict gap. Choose $\alpha>1$ close enough to one that the combined Rényi objective is at most $k(R-\delta)$ for some $\delta>0$. For $n=jk+r$, use $j$ copies of the comparison blocks and a maximally mixed remainder of length $0\le r<k$. The right side is at most $-n\delta+O(1)$. Taking the binary event to be success and passing gives the same bound on that joint probability \[[22](#ref-22), [23](#ref-23), [15](#ref-15)\].
 
 ### F. Adaptive channel links
 
@@ -317,7 +317,7 @@ $$
 \operatorname{Tr}_T Y=\lambda I_S/d\}.
 $$
 
-This is the diamond norm of the channel with transposition on the center leg. In the dual semidefinite program for this Hermiticity-preserving map, average the two diagonal variables to obtain $Y\succeq\pm(J^\circ)^\Gamma$ in normalized Choi form. Add the partial-trace slack tensored with an output density operator to obtain the marginal equality. A full transpose exchanges the two orientations and preserves feasibility. Thus $\nu\ge1$, with equality for a PPT channel. [Watrous, §3.2](https://arxiv.org/pdf/1207.5726#page=11)
+This is the diamond norm of the channel with transposition on the center leg. In the dual semidefinite program for this Hermiticity-preserving map, average the two diagonal variables to obtain $Y\succeq\pm(J^\circ)^\Gamma$ in normalized Choi form. Add the partial-trace slack tensored with an output density operator to obtain the marginal equality. A full transpose exchanges the two orientations and preserves feasibility. Thus $\nu\ge1$, with equality for a PPT channel \[[24](#ref-24), §3.2\].
 
 **Corollary 3.** Consider a finite adaptive two-way LOCC protocol starting with product laboratories conditional on public randomness. Calls from a finite menu can go in either direction on either link. On each completed path, suppose that the product of the $\nu$ factors for left calls is at most $v_L$ and the product for right calls is at most $v_R$. Then
 
@@ -348,7 +348,7 @@ $$
 \mathcal P_{\leftrightarrow}(T_d)\ge1-h_2(p(d)),\qquad \mathcal P_{A\leftrightarrow C\leftrightarrow B}(T_d,T_d)\le\log_2(1+p(d)).
 $$
 
-For each finite $d\ge2$, the direct lower bound is positive and Corollary 3 gives $\mathcal P_{A\leftrightarrow C\leftrightarrow B}(T_d,T_d)=0$. The direct lower bound tends to one bit per use as $d$ grows. [Christandl and Müller-Hermes, Eq. (30) and Theorem VI.1](https://arxiv.org/pdf/1604.03448#page=23)
+For each finite $d\ge2$, the direct lower bound is positive and Corollary 3 gives $\mathcal P_{A\leftrightarrow C\leftrightarrow B}(T_d,T_d)=0$. The direct lower bound tends to one bit per use as $d$ grows \[[13](#ref-13), Eq. (30) and Thm. VI.1\].
 
 #### Network cuts
 
@@ -360,7 +360,7 @@ If two terminal laboratories share no direct resource and every link from them t
 
 Write $K_D$ for two-way distillable key against a purifying adversary. For key projectors $P_{ij}$, let $p_{ij}=\operatorname{Tr}(\rho P_{ij})$ and let $X_{ij}$ be the shield block between key values $(i,i)$ and $(j,j)$.
 
-Gao's finite-block filter theorem gives the following bound. We use the form for key projectors in the one-way repeater application below. Earlier work gives the same test constant for a class of certified states. [Gao, finite-block filter theorem](https://doi.org/10.5281/zenodo.24663540) · [Blakaj et al., Theorem 1.1](https://arxiv.org/abs/2611.37775)
+Gao's finite-block filter theorem gives the following bound. We use the form for key projectors in the one-way repeater application below. Earlier work gives the same test constant for a class of certified states \[[18](#ref-18); [25](#ref-25), Thm. 1.1\].
 
 **Theorem 4 (Gao, specialized form).** If $K_D(\rho)=0$, every $M$-symbol privacy test accepts $\rho$ with probability at most $b_M=(1+\sqrt M)/(2M)$. For every pair of different key symbols,
 
@@ -385,7 +385,7 @@ $$
 (1-\delta_k)\big[1-h_2((1-f^k)/2)\big]-h_2(\delta_k).
 $$
 
-The bracket is at least $f^{2k}/(2\ln 2)$ by the binary Pinsker inequality. If $0<t<f^2\le1$, the subtraction is $h_2(\delta_k)=O(k t^k)$. Fix $k$ large enough to give a positive rate on accepted blocks. The acceptance probability $(1-\epsilon)^k+\epsilon^k$ is then a fixed positive number, so repetition gives positive key per input. [Tan, Lim and Renner, Theorem 1](https://arxiv.org/pdf/1903.10535) · [Devetak and Winter](https://arxiv.org/abs/quant-ph/0306078) · [Stasiuk, Lütkenhaus and Tan, Chernoff criterion](https://arxiv.org/html/2212.06975v3)
+The bracket is at least $f^{2k}/(2\ln 2)$ by the binary Pinsker inequality. If $0<t<f^2\le1$, the subtraction is $h_2(\delta_k)=O(k t^k)$. Fix $k$ large enough to give a positive rate on accepted blocks. The acceptance probability $(1-\epsilon)^k+\epsilon^k$ is then a fixed positive number, so repetition gives positive key per input \[[26](#ref-26), Thm. 1; [27](#ref-27); [28](#ref-28)\].
 
 A violation $K^2>dh$ gives $f^2>t$. Positivity of the matched blocks gives $K\le d$, hence $f\le1$. The positive rate would contradict zero key on the filtered state. If any population vanishes, mix in a full-rank product state by LOCC and take its weight to zero. The populations and block norm are continuous.
 
@@ -401,7 +401,7 @@ $$
 \|\rho-\gamma\|_1\ge 2(1-b_M)=2-M^{-1/2}-M^{-1}.
 $$
 
-The bound surpasses the $1-1/M$ distance asked for by Horodecki, Ćwikliński, Rutkowski and Studziński in 2016 and tends to the maximum trace norm $2$ uniformly in the shields. Their 2018 lower bound tends to $1/6$. [Horodecki et al., 2016, Eq. (60)](https://arxiv.org/pdf/1612.08938v1#page=10) · [2018, Theorem 6](https://arxiv.org/pdf/1612.08938v4#page=8)
+The bound surpasses the $1-1/M$ distance asked for by Horodecki, Ćwikliński, Rutkowski and Studziński in 2016 and tends to the maximum trace norm $2$ uniformly in the shields. Their 2018 lower bound tends to $1/6$ \[[29](#ref-29), 2016 version, Eq. (60); [29](#ref-29), 2018 version, Thm. 6\].
 
 If $K_D(\rho)=0$, every positive-probability LOCC output of a fixed $n$-copy block has zero key by the same repetition argument. The bound $b_{M_n}$ therefore holds conditionally at every $n$, including for rare success events. A product Kraus branch can be realized by local filters after rescaling, so averaging test acceptance over branches also gives the bound for a separable operation. If $\liminf_n n^{-1}\log_2 M_n\ge R>0$, the squared fidelity is at most $2^{-nR/2+o(n)}$. Appendix D transfers this exponent to classical key under LOCC.
 
@@ -423,14 +423,74 @@ n E_D^{CD\to AB}(\Omega)
              \mathcal M(\widehat\Omega^{\otimes n})\right).
 $$
 
-Here $\widehat\Omega=\widehat\rho\otimes\widehat\tau$. For a zero-key left attacked link, the right input is local across $A:CDB$. The protocol and discard are LOCC across that cut, so the attacked output has zero key across $A:B$. For a zero-key right attacked link, use the cut $ACD:B$. [Christandl and Ferrara, Eq. (F6)](https://arxiv.org/pdf/1609.04696#page=14) · [Horodecki et al., Observation 3](https://arxiv.org/pdf/1612.08938v1#page=8)
+Here $\widehat\Omega=\widehat\rho\otimes\widehat\tau$. For a zero-key left attacked link, the right input is local across $A:CDB$. The protocol and discard are LOCC across that cut, so the attacked output has zero key across $A:B$. For a zero-key right attacked link, use the cut $ACD:B$ \[[5](#ref-5), Eq. (F6); [29](#ref-29), 2016 version, Obs. 3\].
 
-Apply the same endpoint protocol and privacy test to both outputs. The true acceptance is $t_n$ and the attacked acceptance is at most $b_{M_n}\le M_n^{-1/2}$ by Theorem 4. Binary relative entropy gives $n E_D^{CD\to AB}(\Omega)\ge(t_n/2)\log M_n-h_2(t_n)$. Letting $t_n\to1$ proves (11). Under the zero-key hypothesis this gives a bound with coefficient two and no attacked-state entanglement term. If one attacked link has the $1/M$ bound after LOCC on every tensor power, the coefficient improves to one. This includes separable attacked links and Gao's certified class. [Sikorski et al., Eq. (63)](https://arxiv.org/pdf/2206.00993v4#page=8) · [Horodecki et al., Eq. (60)](https://arxiv.org/pdf/1612.08938v1#page=10)
+Apply the same endpoint protocol and privacy test to both outputs. The true acceptance is $t_n$ and the attacked acceptance is at most $b_{M_n}\le M_n^{-1/2}$ by Theorem 4. Binary relative entropy gives $n E_D^{CD\to AB}(\Omega)\ge(t_n/2)\log M_n-h_2(t_n)$. Letting $t_n\to1$ proves (11). Under the zero-key hypothesis this gives a bound with coefficient two and no attacked-state entanglement term. If one attacked link has the $1/M$ bound after LOCC on every tensor power, the coefficient improves to one. This includes separable attacked links and Gao's certified class \[[17](#ref-17), Eq. (63); [29](#ref-29)\].
 
-For the supremum $a_M$ over zero-key states, arbitrary finite shields and privacy tests, the bounds are $1/M\le a_M\le(1+\sqrt M)/(2M)$. A product state with matching key values attains the lower bound. A fixed-basis relaxation attains the upper expression but contains states with a distillable projection onto two key symbols. The sharp exponent for general zero-key states remains open. [Fixed-basis relaxation](https://arxiv.org/abs/2611.37775)
+For the supremum $a_M$ over zero-key states, arbitrary finite shields and privacy tests, the bounds are $1/M\le a_M\le(1+\sqrt M)/(2M)$. A product state with matching key values attains the lower bound. A fixed-basis relaxation attains the upper expression but contains states with a distillable projection onto two key symbols. The sharp exponent for general zero-key states remains open \[[25](#ref-25)\].
 
 ## Reproducibility and use of AI
 
 The repository contains 25 Lean lemmas for parts of the proof, matrix diagnostics, and 47,056 checks of the graph reduction. [Verification scope and reproduction](verification/README.md) · [Research record](RESEARCH_LOG.md)
 
 OpenAI Codex assisted with the literature search, construction of candidates, derivation and drafting of proofs, generation of the verification programs and figures, and execution of the checks. The author takes responsibility for the accuracy and integrity of the manuscript, including material prepared with AI assistance.
+
+## References
+
+<a id="ref-1"></a>**[1]** L. R. Ford Jr. and D. R. Fulkerson, Maximal flow through a network, [Canad. J. Math. **8**, 399–404 (1956)](https://doi.org/10.4153/CJM-1956-045-5).
+
+<a id="ref-2"></a>**[2]** S. Pirandola, Capacities of repeater-assisted quantum communications, [arXiv:1601.00966](https://arxiv.org/abs/1601.00966) (2016).
+
+<a id="ref-3"></a>**[3]** K. Horodecki, M. Horodecki, P. Horodecki, and J. Oppenheim, Secure key from bound entanglement, [Phys. Rev. Lett. **94**, 160502 (2005)](https://doi.org/10.1103/PhysRevLett.94.160502).
+
+<a id="ref-4"></a>**[4]** S. Bäuml, M. Christandl, K. Horodecki, and A. Winter, Limitations on quantum key repeaters, [Nat. Commun. **6**, 6908 (2015)](https://doi.org/10.1038/ncomms7908).
+
+<a id="ref-5"></a>**[5]** M. Christandl and R. Ferrara, Private states, quantum data hiding, and the swapping of perfect secrecy, [Phys. Rev. Lett. **119**, 220506 (2017)](https://doi.org/10.1103/PhysRevLett.119.220506). Appendix numbering follows [arXiv:1609.04696v3](https://arxiv.org/abs/1609.04696v3).
+
+<a id="ref-6"></a>**[6]** Z. He, Arbitrarily large link key, zero repeater key: two PPT barriers in quantum networks, [Zenodo (2026)](https://doi.org/10.5281/zenodo.23200366).
+
+<a id="ref-7"></a>**[7]** V. Blakaj, T. Theurer, and K. Horodecki, Secret key cannot be repeated through jointly undistillable states, [arXiv:2611.37916](https://arxiv.org/abs/2611.37916) (2026).
+
+<a id="ref-8"></a>**[8]** J.-C. Picard and M. Queyranne, On the structure of all minimum cuts in a network and applications, in *Combinatorial Optimization II*, [Math. Program. Stud. **13**, 8–16 (1980)](https://doi.org/10.1007/BFb0120902).
+
+<a id="ref-9"></a>**[9]** C. H. Bennett, G. Brassard, C. Crépeau, R. Jozsa, A. Peres, and W. K. Wootters, Teleporting an unknown quantum state via dual classical and Einstein-Podolsky-Rosen channels, [Phys. Rev. Lett. **70**, 1895–1899 (1993)](https://doi.org/10.1103/PhysRevLett.70.1895).
+
+<a id="ref-10"></a>**[10]** C. H. Bennett, H. J. Bernstein, S. Popescu, and B. Schumacher, Concentrating partial entanglement by local operations, [Phys. Rev. A **53**, 2046–2052 (1996)](https://doi.org/10.1103/PhysRevA.53.2046).
+
+<a id="ref-11"></a>**[11]** C. H. Bennett, D. P. DiVincenzo, and J. A. Smolin, Capacities of quantum erasure channels, [Phys. Rev. Lett. **78**, 3217–3220 (1997)](https://doi.org/10.1103/PhysRevLett.78.3217).
+
+<a id="ref-12"></a>**[12]** S. Pirandola, R. Laurenza, C. Ottaviani, and L. Banchi, Fundamental limits of repeaterless quantum communications, [Nat. Commun. **8**, 15043 (2017)](https://doi.org/10.1038/ncomms15043).
+
+<a id="ref-13"></a>**[13]** M. Christandl and A. Müller-Hermes, Relative entropy bounds on quantum, private and repeater capacities, [Commun. Math. Phys. **353**, 821–852 (2017)](https://doi.org/10.1007/s00220-017-2885-y). See also [arXiv:1604.03448v2](https://arxiv.org/abs/1604.03448v2).
+
+<a id="ref-14"></a>**[14]** K. Horodecki, M. Horodecki, P. Horodecki, and J. Oppenheim, General paradigm for distilling classical key from quantum states, [IEEE Trans. Inf. Theory **55**, 1898–1929 (2009)](https://doi.org/10.1109/TIT.2008.2009798).
+
+<a id="ref-15"></a>**[15]** M. M. Wilde, M. Tomamichel, and M. Berta, Converse bounds for private communication over quantum channels, [IEEE Trans. Inf. Theory **63**, 1792–1817 (2017)](https://doi.org/10.1109/TIT.2017.2648825).
+
+<a id="ref-16"></a>**[16]** G. Vidal and R. F. Werner, Computable measure of entanglement, [Phys. Rev. A **65**, 032314 (2002)](https://doi.org/10.1103/PhysRevA.65.032314).
+
+<a id="ref-17"></a>**[17]** L. Sikorski, Ł. Pawela, and K. Horodecki, Limitations on quantum key repeaters for all key correlated states, [arXiv:2206.00993v4](https://arxiv.org/abs/2206.00993v4) (2026).
+
+<a id="ref-18"></a>**[18]** L. Y. Gao, NPT entanglement with zero distillable secret key: Exact Werner certificates and a shield-independent converse, [Zenodo (2026)](https://doi.org/10.5281/zenodo.24663540).
+
+<a id="ref-19"></a>**[19]** S. Das, S. Bäuml, and K. Horodecki, The composition of any two PPT channels is key breaking, [arXiv:2612.02372v1](https://arxiv.org/abs/2612.02372v1) (2026).
+
+<a id="ref-20"></a>**[20]** M. Christandl, A. Müller-Hermes, and M. M. Wolf, When do composed maps become entanglement breaking?, [Ann. Henri Poincaré **20**, 2295–2322 (2019)](https://doi.org/10.1007/s00023-019-00774-7).
+
+<a id="ref-21"></a>**[21]** M. Alakhrass, Singular value inequalities related to PPT blocks, [Appl. Math. Inf. Sci. **20**, 133–137 (2026)](https://www.naturalspublishing.com/files/published/58a3397bl15v1o.pdf).
+
+<a id="ref-22"></a>**[22]** R. L. Frank and E. H. Lieb, Monotonicity of a relative Rényi entropy, [J. Math. Phys. **54**, 122201 (2013)](https://doi.org/10.1063/1.4838835).
+
+<a id="ref-23"></a>**[23]** M. Müller-Lennert, F. Dupuis, O. Szehr, S. Fehr, and M. Tomamichel, On quantum Rényi entropies: a new generalization and some properties, [J. Math. Phys. **54**, 122203 (2013)](https://doi.org/10.1063/1.4838856).
+
+<a id="ref-24"></a>**[24]** J. Watrous, Simpler semidefinite programs for completely bounded norms, [Chicago J. Theor. Comput. Sci. **2013**, 8 (2013)](https://cs.uwaterloo.ca/~watrous/Papers/SimplerSDPforCBnorm.pdf). See also [arXiv:1207.5726v2](https://arxiv.org/abs/1207.5726v2).
+
+<a id="ref-25"></a>**[25]** V. Blakaj, K. Horodecki, S. Poszwa, T. Theurer, and M. Winczewski, NPT states with zero distillable secret key, [arXiv:2611.37775](https://arxiv.org/abs/2611.37775) (2026).
+
+<a id="ref-26"></a>**[26]** E. Y.-Z. Tan, C. C.-W. Lim, and R. Renner, Advantage distillation for device-independent quantum key distribution, [Phys. Rev. Lett. **124**, 020502 (2020)](https://doi.org/10.1103/PhysRevLett.124.020502).
+
+<a id="ref-27"></a>**[27]** I. Devetak and A. Winter, Distillation of secret key and entanglement from quantum states, [Proc. R. Soc. A **461**, 207–235 (2005)](https://doi.org/10.1098/rspa.2004.1372).
+
+<a id="ref-28"></a>**[28]** A. Stasiuk, N. Lütkenhaus, and E. Y.-Z. Tan, Quantum Chernoff divergence in advantage distillation for quantum key distribution and device-independent quantum key distribution, [Phys. Rev. A **111**, 022631 (2025)](https://doi.org/10.1103/PhysRevA.111.022631).
+
+<a id="ref-29"></a>**[29]** K. Horodecki, P. Ćwikliński, A. Rutkowski, and M. Studziński, On distilling secure key from reducible private states and (non)existence of entangled key-undistillable states, [New J. Phys. **20**, 083021 (2018)](https://doi.org/10.1088/1367-2630/aad75a). For Eq. (60) and Observation 3 see the [2016 preprint](https://arxiv.org/abs/1612.08938v1).
