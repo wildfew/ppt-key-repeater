@@ -1,0 +1,246 @@
+{
+  "sha256": {
+    "lean/NetworkCuts.lean": "e35b195398e94aac0a04fc996fba6e108ef56255836f2356f93d44e54b9c4835",
+    "lean/PrivacyBound.lean": "f68204bbd05e7ef1313099a3d6c8c42edb1c14b997d1859cd30e0770290d7388",
+    "lean/ChoiContraction.lean": "6beb88e65cd3558c132a45d92b6acda32033f3ad23bc8a04346c0111c8cc8d50",
+    "lean/ChoiBell.lean": "728c891035552457ab8b76bb2de15b3455f01948e441d349b4712882f9f3d7ef",
+    "lean/ZeroKey.lean": "9ce65be0e5d51d440d349a0bc91ab1a04e65be045de358150446db9d94174a6b",
+    "tests/check_repeater.py": "df712ae263d6b225a6b742f0a0c3317dadf26db6cf0346d3e73215ef3279c56f",
+    "tests/check_network.py": "2242bd11a425c9a7d3f053dc2ebfa82603014ff14b63aa5f36f82895d2442f8a",
+    "verification/check.py": "67acf1a1946a86d79e50b20a750f7fc86e67b705df6c296b8c7004c53ec6bb11"
+  },
+  "python_version": "3.10.9",
+  "numpy_version": "1.23.1",
+  "lean_version": {
+    "cwd_relative_to_project": "../tmp/hybrid1129-mathlib",
+    "command": [
+      "../physics1129_lean/lean-4.24.0-windows/bin/lake.exe",
+      "env",
+      "lean",
+      "--version"
+    ],
+    "exit_code": 0,
+    "output": "Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)"
+  },
+  "runs": {
+    "lean/NetworkCuts.lean": {
+      "cwd_relative_to_project": "../tmp/hybrid1129-mathlib",
+      "command": [
+        "../physics1129_lean/lean-4.24.0-windows/bin/lake.exe",
+        "env",
+        "lean",
+        "../../ppt-key-repeater/lean/NetworkCuts.lean"
+      ],
+      "exit_code": 0,
+      "output": "'Repeater.Network.commonEdge' does not depend on any axioms\n'Repeater.Network.trimShore' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Repeater.Network.directCharge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Repeater.Network.residualCut' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Repeater.Network.gainCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "theorem_count": 5,
+      "axioms": {
+        "Repeater.Network.commonEdge": [],
+        "Repeater.Network.trimShore": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Repeater.Network.directCharge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Repeater.Network.residualCut": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Repeater.Network.gainCriterion": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "passed": true
+    },
+    "lean/PrivacyBound.lean": {
+      "cwd_relative_to_project": "../tmp/hybrid1129-mathlib",
+      "command": [
+        "../physics1129_lean/lean-4.24.0-windows/bin/lake.exe",
+        "env",
+        "lean",
+        "../../ppt-key-repeater/lean/PrivacyBound.lean"
+      ],
+      "exit_code": 0,
+      "output": "'Repeater.crossedPair' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Repeater.weightedAcceptance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Repeater.blockPair' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Repeater.pairSum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Repeater.populationMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Repeater.privacyTestBound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "theorem_count": 6,
+      "axioms": {
+        "Repeater.crossedPair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Repeater.weightedAcceptance": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Repeater.blockPair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Repeater.pairSum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Repeater.populationMaximum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Repeater.privacyTestBound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "passed": true
+    },
+    "lean/ChoiContraction.lean": {
+      "cwd_relative_to_project": "../tmp/hybrid1129-mathlib",
+      "command": [
+        "../physics1129_lean/lean-4.24.0-windows/bin/lake.exe",
+        "env",
+        "lean",
+        "../../ppt-key-repeater/lean/ChoiContraction.lean"
+      ],
+      "exit_code": 0,
+      "output": "'KeyRepeater.Choi.transpose_effect_is_row_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KeyRepeater.Choi.transpose_effect_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KeyRepeater.Choi.transpose_effect_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KeyRepeater.Choi.product_filter_entry' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KeyRepeater.Choi.middle_trace_uses_global_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KeyRepeater.Choi.filtered_repeater_branch' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "theorem_count": 6,
+      "axioms": {
+        "KeyRepeater.Choi.transpose_effect_is_row_sum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KeyRepeater.Choi.transpose_effect_quadratic": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KeyRepeater.Choi.transpose_effect_nonnegative": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KeyRepeater.Choi.product_filter_entry": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KeyRepeater.Choi.middle_trace_uses_global_transpose": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KeyRepeater.Choi.filtered_repeater_branch": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "passed": true
+    },
+    "lean/ChoiBell.lean": {
+      "cwd_relative_to_project": "../tmp/hybrid1129-mathlib",
+      "command": [
+        "../physics1129_lean/lean-4.24.0-windows/bin/lake.exe",
+        "env",
+        "lean",
+        "../../ppt-key-repeater/lean/ChoiBell.lean"
+      ],
+      "exit_code": 0,
+      "output": "'PPTRepeater.choiBellEntry' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PPTRepeater.uniformThinning' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "theorem_count": 2,
+      "axioms": {
+        "PPTRepeater.choiBellEntry": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PPTRepeater.uniformThinning": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "passed": true
+    },
+    "lean/ZeroKey.lean": {
+      "cwd_relative_to_project": "../tmp/hybrid1129-mathlib",
+      "command": [
+        "../physics1129_lean/lean-4.24.0-windows/bin/lake.exe",
+        "env",
+        "lean",
+        "../../ppt-key-repeater/lean/ZeroKey.lean"
+      ],
+      "exit_code": 0,
+      "output": "'KeyRepeater.ZeroKey.diagonalBalance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KeyRepeater.ZeroKey.errorOdds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KeyRepeater.ZeroKey.fidelityThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KeyRepeater.ZeroKey.distance_exceeds_one_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KeyRepeater.ZeroKey.distance_exceeds_2016_target' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KeyRepeater.ZeroKey.distance_epsilon' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "theorem_count": 6,
+      "axioms": {
+        "KeyRepeater.ZeroKey.diagonalBalance": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KeyRepeater.ZeroKey.errorOdds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KeyRepeater.ZeroKey.fidelityThreshold": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KeyRepeater.ZeroKey.distance_exceeds_one_sixth": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KeyRepeater.ZeroKey.distance_exceeds_2016_target": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "KeyRepeater.ZeroKey.distance_epsilon": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "passed": true
+    },
+    "tests/check_repeater.py": {
+      "cwd_relative_to_project": ".",
+      "command": [
+        "../../vnpy/python.exe",
+        "-E",
+        "tests/check_repeater.py"
+      ],
+      "exit_code": 0,
+      "output": "middle rank 1: contraction error 1.74e-18, branch mass 0.02222928, privacy-test acceptance 0.09663019\nmiddle rank 3: contraction error 1.31e-18, branch mass 0.01957999, privacy-test acceptance 0.09774732\ncoarse-grained accepted branches: privacy-test acceptance 0.11227220\nnormalized Choi teleportation: success 1/9, error 1.04e-17\nNPT mixed totals [1.34663354 1.71005744], signed stress case False, block sum 0.67820465\nNPT mixed totals [4.34663354 4.71005744], signed stress case True, block sum 0.68626064\nSWAP heralding and partial transpose d=2,3,5,8. Bell saturation d=2,3.\nAll finite-matrix diagnostics passed.",
+      "passed": true
+    },
+    "tests/check_network.py": {
+      "cwd_relative_to_project": ".",
+      "command": [
+        "../../vnpy/python.exe",
+        "-E",
+        "tests/check_network.py"
+      ],
+      "exit_code": 0,
+      "output": "Exhaustive four-vertex cases: 46656\nSeeded weighted cases on five to eight vertices: 400\nAll network diagnostics passed.",
+      "passed": true
+    }
+  },
+  "passed": true
+}

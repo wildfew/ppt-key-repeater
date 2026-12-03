@@ -1,0 +1,10 @@
+Working directory: D:/论文/tmp/hybrid1129-mathlib
+Command: D:/论文/tmp/physics1129_lean/lean-4.24.0-windows/bin/lake.exe env lean D:/论文/ppt-key-repeater/lean/ChoiContraction.lean
+Exit code: 0
+
+'KeyRepeater.Choi.transpose_effect_is_row_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KeyRepeater.Choi.transpose_effect_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KeyRepeater.Choi.transpose_effect_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KeyRepeater.Choi.product_filter_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KeyRepeater.Choi.middle_trace_uses_global_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KeyRepeater.Choi.filtered_repeater_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
