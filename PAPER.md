@@ -1,5 +1,7 @@
 # Bound entanglement and minimum cuts in quantum key networks
 
+**Qiwei Zhang**
+
 *Research manuscript · 3 December 2026 · main text and supporting proofs*
 
 ## Abstract
@@ -427,6 +429,8 @@ Apply the same endpoint protocol and privacy test to both outputs. The true acce
 
 For the supremum $a_M$ over zero-key states, arbitrary finite shields and privacy tests, the bounds are $1/M\le a_M\le(1+\sqrt M)/(2M)$. A product state with matching key values attains the lower bound. A fixed-basis relaxation attains the upper expression but contains states with a distillable projection onto two key symbols. The sharp exponent for general zero-key states remains open. [Fixed-basis relaxation](https://arxiv.org/abs/2611.37775)
 
-## Reproducibility
+## Reproducibility and use of AI
 
-The repository contains 25 Lean lemmas for parts of the proof, matrix diagnostics, and 47,056 checks of the graph reduction. Codex generated the original research draft and verification materials. [Verification scope and reproduction](verification/README.md) · [Research record](RESEARCH_LOG.md)
+The repository contains 25 Lean lemmas for parts of the proof, matrix diagnostics, and 47,056 checks of the graph reduction. [Verification scope and reproduction](verification/README.md) · [Research record](RESEARCH_LOG.md)
+
+OpenAI Codex assisted with the literature search, construction of candidates, derivation and drafting of proofs, generation of the verification programs and figures, and execution of the checks. The author takes responsibility for the accuracy and integrity of the manuscript, including material prepared with AI assistance.
